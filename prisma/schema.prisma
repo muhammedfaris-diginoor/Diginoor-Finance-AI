@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id        String          @id @default(uuid())
+  name      String
+  phone     String?
+  email     String?
+  gstin     String?
+  address   String?
+  services  ClientService[]
+  createdAt DateTime        @default(now())
+}
+
+model Service {
+  id            String          @id @default(uuid())
+  name          String
+  baselinePrice Float
+  clients       ClientService[]
+  createdAt     DateTime        @default(now())
+}
+
+model ClientService {
+  id          String   @id @default(uuid())
+  clientId    String
+  serviceId   String
+  agreedPrice Float
+  amountPaid  Float    @default(0)
+  status      String   @default("ACTIVE") // ACTIVE, COMPLETED, CANCELLED
+  client      Client   @relation(fields: [clientId], references: [id])
+  service     Service  @relation(fields: [serviceId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model Expense {
+  id          String   @id @default(uuid())
+  category    String   // Gear, Marketing, Office, Travel
+  amount      Float
+  date        DateTime
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+model Partner {
+  id          String      @id @default(uuid())
+  name        String
+  liabilities Liability[]
+  createdAt   DateTime    @default(now())
+}
+
+model Liability {
+  id          String   @id @default(uuid())
+  partnerId   String
+  amountOwed  Float
+  amountPaid  Float    @default(0)
+  description String?
+  partner     Partner  @relation(fields: [partnerId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model Loan {
+  id           String   @id @default(uuid())
+  lenderName   String
+  type         String   // Bank, Person
+  principal    Float
+  interestRate Float
+  issueDate    DateTime
+  emiLog       String?  // JSON string or simple text log
+  createdAt    DateTime @default(now())
+}
