@@ -114,13 +114,13 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="p-8 space-y-8">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-[var(--foreground)] tracking-tight">Overview</h1>
+    <div className="p-4 md:p-8 space-y-6 md:space-y-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <h1 className="text-2xl md:text-3xl font-bold text-[var(--foreground)] tracking-tight">Overview</h1>
       </div>
       
       {/* Metrics Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         {metrics.map((metric) => (
           <div key={metric.title} className="bg-[var(--card)] p-6 rounded-xl border border-[var(--border)] shadow-sm">
             <div className="flex justify-between items-start">
@@ -141,9 +141,9 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
         {/* Chart */}
-        <div className="lg:col-span-2 bg-[var(--card)] p-6 rounded-xl border border-[var(--border)] min-h-[400px]">
+        <div className="lg:col-span-2 bg-[var(--card)] p-4 md:p-6 rounded-xl border border-[var(--border)] min-h-[350px] md:min-h-[400px]">
           <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">Cash Flow (₹)</h3>
           <div className="h-[300px] w-full">
             <CashFlowChart data={chartData} />
@@ -151,7 +151,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Recent Activity */}
-        <div className="bg-[var(--card)] p-6 rounded-xl border border-[var(--border)] max-h-[400px] overflow-y-auto">
+        <div className="bg-[var(--card)] p-4 md:p-6 rounded-xl border border-[var(--border)] max-h-[400px] overflow-y-auto">
           <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">Recent Activity</h3>
           <div className="space-y-4">
             {allActivity.length > 0 ? allActivity.map((activity) => (

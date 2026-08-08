@@ -152,9 +152,9 @@ export default function AIAssistant() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50">
       {isOpen ? (
-        <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl w-96 h-[600px] flex flex-col overflow-hidden">
+        <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl w-[calc(100vw-2rem)] sm:w-96 h-[calc(100vh-6rem)] max-h-[600px] flex flex-col overflow-hidden">
           {/* Header */}
           <div className="bg-[var(--primary)] p-4 flex justify-between items-center text-[var(--primary-foreground)]">
             <div className="flex items-center gap-2 font-bold">

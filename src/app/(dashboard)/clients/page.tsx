@@ -103,9 +103,9 @@ export default function ClientsPage() {
     const outstanding = Math.max(0, totalBilled - totalPaid);
 
     return (
-      <div className="p-8 space-y-8">
+      <div className="p-4 md:p-8 space-y-6 md:space-y-8">
         {/* Header Section */}
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
           <button 
             onClick={() => setSelectedClientId(null)}
             className="p-2 bg-[var(--card)] border border-[var(--border)] rounded-lg text-[var(--foreground)] hover:bg-[var(--background)] transition-colors"
@@ -116,7 +116,7 @@ export default function ClientsPage() {
             <h1 className="text-3xl font-bold text-[var(--foreground)] tracking-tight">{client?.name}</h1>
             <p className="text-[var(--muted-foreground)] mt-1">{client?.phone} | {client?.email}</p>
           </div>
-          <div className="ml-auto flex gap-6 text-right">
+          <div className="w-full md:w-auto md:ml-auto flex justify-between md:justify-end gap-4 md:gap-6 text-right overflow-x-auto pb-2 md:pb-0">
             <div>
               <p className="text-sm text-[var(--muted-foreground)]">Total Billed</p>
               <p className="text-xl font-bold text-[var(--foreground)]">₹{totalBilled.toLocaleString('en-IN')}</p>
@@ -134,8 +134,8 @@ export default function ClientsPage() {
 
         {/* Services Section */}
         <div>
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-semibold text-[var(--foreground)]">Services Provided</h2>
+          <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center mb-4">
+            <h2 className="text-lg md:text-xl font-semibold text-[var(--foreground)]">Services Provided</h2>
             <button 
               onClick={() => {
                 setEditingServiceId(null);
@@ -214,8 +214,8 @@ export default function ClientsPage() {
 
         {/* Payments Section */}
         <div>
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-semibold text-[var(--foreground)]">Payments Received</h2>
+          <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center mb-4">
+            <h2 className="text-lg md:text-xl font-semibold text-[var(--foreground)]">Payments Received</h2>
             <button 
               onClick={() => {
                 setEditingPaymentId(null);
@@ -384,10 +384,10 @@ export default function ClientsPage() {
   }
 
   return (
-    <div className="p-8 space-y-6">
-      <div className="flex justify-between items-center">
+    <div className="p-4 md:p-8 space-y-4 md:space-y-6">
+      <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--foreground)] tracking-tight">Clients</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-[var(--foreground)] tracking-tight">Clients</h1>
           <p className="text-[var(--muted-foreground)] mt-1">Manage your client directory and track payments.</p>
         </div>
         <button 
@@ -404,8 +404,8 @@ export default function ClientsPage() {
       </div>
 
       <div className="bg-[var(--card)] rounded-xl border border-[var(--border)] overflow-hidden">
-        <div className="p-4 border-b border-[var(--border)] flex gap-4 items-center bg-[var(--background)]/50">
-          <div className="relative flex-1 max-w-md">
+        <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row gap-4 items-start sm:items-center bg-[var(--background)]/50">
+          <div className="relative w-full md:w-auto md:flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted-foreground)]" />
             <input 
               type="text" 

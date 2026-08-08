@@ -65,10 +65,10 @@ export default function PartnersPage() {
   const totalPaidOut = partners.reduce((sum, p) => sum + Number(p.totalPaid), 0);
 
   return (
-    <div className="p-8 space-y-6">
-      <div className="flex justify-between items-center">
+    <div className="p-4 md:p-8 space-y-4 md:space-y-6">
+      <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--foreground)] tracking-tight">Partners & Liabilities</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-[var(--foreground)] tracking-tight">Partners & Liabilities</h1>
           <p className="text-[var(--muted-foreground)] mt-1">Manage partner details and track payouts.</p>
         </div>
         <button 
@@ -106,8 +106,8 @@ export default function PartnersPage() {
       </div>
 
       <div className="bg-[var(--card)] rounded-xl border border-[var(--border)] overflow-hidden">
-        <div className="p-4 border-b border-[var(--border)] flex gap-4 items-center bg-[var(--background)]/50">
-          <div className="relative flex-1 max-w-md">
+        <div className="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row gap-4 items-start sm:items-center bg-[var(--background)]/50">
+          <div className="relative w-full md:w-auto md:flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted-foreground)]" />
             <input 
               type="text" 
@@ -199,7 +199,7 @@ export default function PartnersPage() {
               className="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] rounded-md text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"
             />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-[var(--muted-foreground)] mb-1">Total Owed (₹)</label>
               <input 
