@@ -86,7 +86,7 @@ If the user HAS explicitly confirmed, output:
     });
 
     const response = await ai.models.generateContent({
-        model: 'gemini-1.5-flash',
+        model: 'gemini-1.5-flash-latest',
         contents: contents,
         config: {
             systemInstruction,
