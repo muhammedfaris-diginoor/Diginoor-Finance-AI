@@ -120,7 +120,7 @@ If the user HAS explicitly confirmed, output:
         const match = errorMessage.match(/retryDelay":"?(\d+)s/);
         const waitTime = match ? match[1] : "60";
         return NextResponse.json({
-            reply: `⚠️ **Google API Rate Limit Reached** ⚠️\n\nYou are testing too quickly and have hit the free tier speed limit! Please wait **${waitTime} seconds** before sending your next message.`
+            reply: `⚠️ **Diginoor AI Limit Reached** ⚠️\n\nYou have hit the free API limit for your Google account.\n\n⏳ **Waiting Period:** Please wait **${waitTime} seconds** before your next message if you were testing too quickly.\n\n🔄 **Credit Refill Time:** If you have exhausted your entire 1,500 daily request quota, your free credits will automatically refill at **midnight PST**.\n\n*(To remove these limits forever, attach a credit card in your Google AI Studio billing settings).*`
         });
     }
 
