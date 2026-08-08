@@ -114,8 +114,18 @@ If the user HAS explicitly confirmed, output:
     return NextResponse.json(data);
   } catch (error: any) {
     console.log("Chat API Error:", error?.message || "Unknown error");
+    
+    const errorMessage = error?.message || "";
+    if (errorMessage.includes("429") || errorMessage.includes("RESOURCE_EXHAUSTED") || errorMessage.includes("Quota exceeded")) {
+        const match = errorMessage.match(/retryDelay":"?(\d+)s/);
+        const waitTime = match ? match[1] : "60";
+        return NextResponse.json({
+            reply: `⚠️ **Google API Rate Limit Reached** ⚠️\n\nYou are testing too quickly and have hit the free tier speed limit! Please wait **${waitTime} seconds** before sending your next message.`
+        });
+    }
+
     return NextResponse.json({ 
-      reply: `API Error: ${error?.message || "Unknown error"}` 
+      reply: `API Error: ${errorMessage || "Unknown error"}` 
     });
   }
 }
